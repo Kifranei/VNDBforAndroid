@@ -12,10 +12,10 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -32,14 +32,17 @@ import app.vndb.util.formatRating
 import app.vndb.util.formatVotes
 import app.vndb.util.visibleUrl
 import coil3.compose.AsyncImage
-import top.yukonga.miuix.kmp.basic.Button
-import top.yukonga.miuix.kmp.basic.ButtonDefaults
-import top.yukonga.miuix.kmp.basic.Card
 import top.yukonga.miuix.kmp.basic.CircularProgressIndicator
 import top.yukonga.miuix.kmp.basic.SmallTitle
 import top.yukonga.miuix.kmp.basic.Text
+import top.yukonga.miuix.kmp.glass.GlassCard
+import top.yukonga.miuix.kmp.glass.GlassDialogButton
+import top.yukonga.miuix.kmp.glass.GlassDialogButtonRole
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 import top.yukonga.miuix.kmp.utils.PressFeedbackType
+
+
+internal fun sheetHeaderAlwaysFloatingScrollOffset(): Float = 2f
 
 @Composable
 fun CoverImage(
@@ -76,7 +79,7 @@ fun VnRowCard(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    Card(
+    GlassCard(
         modifier = modifier
             .fillMaxWidth()
             .padding(horizontal = 12.dp, vertical = 5.dp),
@@ -140,7 +143,7 @@ fun CharacterRowCard(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    Card(
+    GlassCard(
         modifier = modifier
             .fillMaxWidth()
             .padding(horizontal = 12.dp, vertical = 5.dp),
@@ -198,8 +201,8 @@ fun ErrorState(message: String, onRetry: () -> Unit, modifier: Modifier = Modifi
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Text(message, color = MiuixTheme.colorScheme.error)
-        Button(onClick = onRetry, colors = ButtonDefaults.buttonColorsPrimary()) {
-            Text("重试")
+        GlassDialogButton(onClick = onRetry, role = GlassDialogButtonRole.Primary) {
+            Text("重试", style = MiuixTheme.textStyles.button)
         }
     }
 }
@@ -230,7 +233,7 @@ fun PosterCard(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    Card(
+    GlassCard(
         modifier = modifier.width(132.dp),
         insideMargin = PaddingValues(0.dp),
         pressFeedbackType = PressFeedbackType.Tilt,
